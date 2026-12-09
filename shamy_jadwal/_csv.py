@@ -20,17 +20,42 @@ BOM = "\ufeff"
 #: The legacy Windows Arabic code page, still found in exports from older systems.
 LEGACY = "cp1256"
 
+#: Encodings that write a byte order mark of their own at the start of the stream, so a
+#: manually written BOM would double it.
+_SELF_BOM_ENCODINGS = frozenset({"utf-8-sig", "utf-16", "utf-32"})
+
+
+def _write_bom(handle, bom: bool, encoding: str) -> None:
+    """Write the UTF-8 BOM unless the encoding already writes one, or cannot carry one.
+
+    ``bom`` is the caller's wish; the encoding decides what the bytes can physically
+    carry. ``utf-8-sig``, ``utf-16`` and ``utf-32`` write their own BOM, so a manual one
+    would double it, and the legacy single-byte code pages (cp1256) cannot encode
+    ``U+FEFF`` at all, so a manual one would raise instead of writing.
+    """
+    if not bom:
+        return
+    if encoding.lower().replace("_", "-") in _SELF_BOM_ENCODINGS:
+        return
+    try:
+        BOM.encode(encoding)
+    except UnicodeEncodeError:
+        return
+    handle.write(BOM)
+
 
 def write_csv(path, rows, headers=None, bom: bool = True, encoding: str = "utf-8", newline: str = "\r\n") -> str:
     """Write ``rows`` to ``path`` as a CSV Excel will open correctly.
 
     With ``bom`` (the default) the file starts with the UTF-8 byte order mark, which is the one
     thing that makes Excel read Arabic instead of the system code page. ``newline`` defaults to
-    ``\\r\\n`` because that is what the spreadsheet programs expect. Returns the path.
+    ``\r\n`` because that is what the spreadsheet programs expect. ``encoding`` is passed
+    straight to ``open()``: with ``encoding="utf-8-sig"`` the codec writes the single BOM itself
+    (no second one is added), and with a legacy code page like ``encoding="cp1256"`` no BOM is
+    written at all, because the code page has no such character. Returns the path.
     """
     with open(path, "w", encoding=encoding, newline="") as handle:
-        if bom:
-            handle.write(BOM)
+        _write_bom(handle, bom, encoding)
         writer = csv.writer(handle, lineterminator=newline)
         if headers:
             writer.writerow(headers)

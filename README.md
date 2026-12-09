@@ -48,7 +48,10 @@ The other libraries in this family: shamy-arabic-nlp (normalization and Arabizi)
 - `table(rows, headers=None, aligns=None, style="plain", max_width=None)` renders an aligned
   table, `style="box"` for a border, and `column_widths()` gives the widths it used.
 - `write_csv(path, rows, headers=None, bom=True)` writes the file Excel needs, starting with the
-  UTF-8 byte order mark and ending lines with `\r\n`. `read_csv(path)` reads that, plain UTF-8,
+  UTF-8 byte order mark and ending lines with `\r\n`. Pass `encoding="utf-8-sig"` and the codec
+  writes the single BOM itself (no second one is added); pass a legacy code page like
+  `encoding="cp1256"` and no BOM is written, because the code page has no such character.
+  `read_csv(path)` reads that, plain UTF-8,
   or the legacy Arabic code page `cp1256` that older exports use. `detect_encoding()` and
   `has_bom()` answer what a file is.
 

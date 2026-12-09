@@ -245,6 +245,36 @@ def test_the_bom_can_be_left_off(tmp_path):
     assert not has_bom(path)
 
 
+def test_cp1256_writes_without_a_bom_and_reads_back(tmp_path):
+    path = tmp_path / "legacy.csv"
+    rows = [["محمد", "1"]]
+    write_csv(path, rows, headers=["الاسم", "n"], encoding="cp1256")
+    data = path.read_bytes()
+    assert not data.startswith(b"\xef\xbb\xbf")
+    assert data.decode("cp1256").startswith("الاسم")
+    assert read_csv(path) == [["الاسم", "n"], *rows]
+
+
+def test_utf8_sig_writes_exactly_one_bom(tmp_path):
+    path = tmp_path / "sig.csv"
+    write_csv(path, [["a"]], encoding="utf-8-sig")
+    data = path.read_bytes()
+    assert data.startswith(b"\xef\xbb\xbf")
+    assert not data.startswith(b"\xef\xbb\xbf\xef\xbb\xbf")
+    assert read_csv(path) == [["a"]]
+
+
+def test_utf8_sig_ignores_the_manual_bom_flag_entirely(tmp_path):
+    # The codec carries the BOM, so bom=False must not strip it and bom=True must not
+    # double it: exactly one BOM either way.
+    for flag in (True, False):
+        path = tmp_path / f"sig-{flag}.csv"
+        write_csv(path, [["a"]], encoding="utf-8-sig", bom=flag)
+        data = path.read_bytes()
+        assert data.startswith(b"\xef\xbb\xbf")
+        assert not data.startswith(b"\xef\xbb\xbf\xef\xbb\xbf")
+
+
 def test_a_utf8_file_without_a_bom_is_detected(tmp_path):
     path = tmp_path / "plain.csv"
     path.write_text("a,b\n1,2\n", encoding="utf-8")

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- `write_csv()` now reconciles the `bom` flag with `encoding`: `encoding="utf-8-sig"` writes
+  exactly one BOM (the codec's own, never doubled), and legacy code pages like
+  `encoding="cp1256"` write none, so a cp1256 file can be written with the default `bom` and
+  read back through `read_csv()`. In #15.
 - A header list shorter than the data now gets an empty header cell for every column, so the header row and the box border stay aligned (#8). The CLI takes `--max-width N` to cap each table column (#3).
 - A line break or a tab inside a cell becomes a space before a table is measured and drawn, so
   one cell cannot split its row or make the columns drift. In #6.
