@@ -41,8 +41,9 @@ The other libraries in this family: shamy-arabic-nlp (normalization and Arabizi)
 ## What it does
 
 - `width(text)` is how many terminal cells a string takes: Arabic vowel marks, the tatweel, the
-  zero-width joiner and the direction controls count as zero, and a CJK or emoji character counts
-  as two. `char_width(char)` is the same question for one character.
+  zero-width joiner, the direction marks and controls (including the embedding, override and
+  isolate controls) and the variation selectors count as zero, and a CJK or emoji character
+  counts as two, including a narrow symbol that U+FE0F turns into an emoji. `char_width(char)` is the same question for one character.
 - `pad(text, limit, align)` and `truncate(text, limit)` fill or cut to a width in cells, so a
   string with marks is never cut in the middle of a letter's marks.
 - `table(rows, headers=None, aligns=None, style="plain", max_width=None)` renders an aligned

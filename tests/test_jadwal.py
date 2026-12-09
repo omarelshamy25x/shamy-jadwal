@@ -49,6 +49,49 @@ def test_a_direction_control_takes_no_cell():
     assert char_width("\u200f") == 0
 
 
+@pytest.mark.parametrize(
+    "control",
+    ["\u202a", "\u202b", "\u202c", "\u202d", "\u202e", "\u2066", "\u2067", "\u2068", "\u2069"],
+)
+def test_the_embedding_override_and_isolate_controls_take_no_cell(control):
+    assert char_width(control) == 0
+
+
+def test_a_cell_that_forces_a_direction_measures_what_it_draws():
+    assert width("\u202b\u0645\u0631\u062d\u0628\u0627\u202c") == 5
+    assert width("\u2067\u0639\u0644\u064a\u2069") == 3
+
+
+def test_a_variation_selector_takes_no_cell():
+    assert char_width("\ufe0e") == 0
+    assert char_width("\ufe0f") == 0
+    assert width("\U0001f600\ufe0f") == 2
+
+
+def test_emoji_presentation_keeps_a_narrow_symbol_at_two_cells():
+    # a heart, a sun and a check mark are narrow to unicodedata but drawn as emoji with U+FE0F
+    for symbol in ("\u2764", "\u2600", "\u2714"):
+        assert width(symbol + "\ufe0f") == 2
+        assert width(symbol) == 1
+    assert width("\u2764\ufe0e") == 1
+    assert width("\ufe0f") == 0
+
+
+def test_a_drawn_arabic_sign_still_takes_a_cell():
+    assert char_width("\u0600") == 1
+
+
+def test_column_widths_ignore_the_direction_controls():
+    wrapped = column_widths(
+        [["\u202b\u0645\u062d\u0645\u062f\u202c", "3"], ["\u0639\u0644\u064a", "12"]],
+        headers=["name", "n"],
+    )
+    bare = column_widths(
+        [["\u0645\u062d\u0645\u062f", "3"], ["\u0639\u0644\u064a", "12"]], headers=["name", "n"]
+    )
+    assert wrapped == bare == [4, 2]
+
+
 def test_a_cjk_character_takes_two_cells():
     assert char_width("\u4e2d") == 2
 
