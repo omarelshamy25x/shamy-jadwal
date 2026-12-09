@@ -152,6 +152,36 @@ def test_max_width_caps_a_column():
     assert width(rendered) <= 6
 
 
+@pytest.mark.parametrize("max_width", [0, -3])
+@pytest.mark.parametrize("rows", [[], [["a", "b"]]])
+def test_table_rejects_a_nonpositive_max_width(rows, max_width):
+    with pytest.raises(ValueError, match="max_width.*positive"):
+        table(rows, max_width=max_width)
+
+
+@pytest.mark.parametrize("max_width", [True, False, 1.5, "3", b"3"])
+def test_table_rejects_a_noninteger_max_width(max_width):
+    with pytest.raises(TypeError, match="table.*max_width"):
+        table(ROWS, max_width=max_width)
+
+
+@pytest.mark.parametrize("style", ["plain", "box"])
+def test_none_max_width_preserves_the_uncapped_table(style):
+    assert table(ROWS, headers=["name", "n", "city"], style=style, max_width=None) == table(
+        ROWS, headers=["name", "n", "city"], style=style
+    )
+
+
+@pytest.mark.parametrize("style", ["plain", "box"])
+def test_a_one_cell_max_width_is_valid(style):
+    rendered = table([["long", "word"]], headers=["name", "value"], style=style, max_width=1)
+    assert "long" not in rendered
+    assert rendered.splitlines()[-2 if style == "box" else -1] == (
+        "│ l │ w │" if style == "box" else "l  w"
+    )
+    assert len({width(line) for line in rendered.splitlines()}) == 1
+
+
 def test_a_table_with_no_rows_is_empty():
     assert table([]) == ""
 

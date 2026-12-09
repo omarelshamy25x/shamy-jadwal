@@ -61,9 +61,18 @@ def table(rows, headers=None, aligns=None, style="plain", max_width=None, fill="
     column; the default is left. ``max_width`` caps a column and truncates the cells in it with
     an ellipsis, which is what keeps a wide terminal table readable. ``style`` is ``"plain"``
     for two spaces between columns, or ``"box"`` for a drawn border.
+    ``max_width`` must be ``None`` (no cap) or a positive integer; booleans are rejected.
     A line break (``\\r\\n``, ``\\n`` or ``\\r``) or a tab inside a cell becomes a space before
     measuring and drawing, so a cell cannot split its row or make a column drift.
     """
+    if max_width is not None:
+        if isinstance(max_width, bool) or not isinstance(max_width, int):
+            raise TypeError(
+                "table() expects max_width to be a positive int or None, got %s"
+                % type(max_width).__name__
+            )
+        if max_width < 1:
+            raise ValueError("max_width must be a positive integer")
     if style not in STYLES:
         raise ValueError("unknown style %r; use %s" % (style, ", ".join(sorted(STYLES))))
     rows = list(rows)  # Materialize because column sizing and rendering both traverse it.
@@ -71,7 +80,7 @@ def table(rows, headers=None, aligns=None, style="plain", max_width=None, fill="
     if not count:
         return ""
     widths = column_widths(rows, headers)
-    if max_width:
+    if max_width is not None:
         widths = [min(column, max_width) for column in widths]
     if aligns is None:
         aligns = ["left"] * count
@@ -83,7 +92,7 @@ def table(rows, headers=None, aligns=None, style="plain", max_width=None, fill="
     def render(row, bold=False):
         parts = []
         for index, cell in enumerate(row):
-            text = truncate(str(cell), widths[index]) if max_width else str(cell)
+            text = truncate(str(cell), widths[index]) if max_width is not None else str(cell)
             parts.append(pad(text, widths[index], aligns[index], fill))
         return parts
 
@@ -95,7 +104,7 @@ def table(rows, headers=None, aligns=None, style="plain", max_width=None, fill="
         parts = []
         for index in range(count):
             header = headers[index] if index < len(headers) else ""
-            text = truncate(str(header), widths[index]) if max_width else str(header)
+            text = truncate(str(header), widths[index]) if max_width is not None else str(header)
             parts.append(pad(text, widths[index], aligns[index] if index < len(aligns) else "left", fill))
         lines.append(_row(parts, box, fill))
         if box:

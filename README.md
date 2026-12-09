@@ -47,6 +47,8 @@ The other libraries in this family: shamy-arabic-nlp (normalization and Arabizi)
   string with marks is never cut in the middle of a letter's marks.
 - `table(rows, headers=None, aligns=None, style="plain", max_width=None)` renders an aligned
   table, `style="box"` for a border, and `column_widths()` gives the widths it used.
+  `max_width=None` leaves columns uncapped; a positive integer limits them. Zero and negative
+  limits raise `ValueError`, matching the CLI, and booleans or other non-integers raise `TypeError`.
 - `write_csv(path, rows, headers=None, bom=True)` writes the file Excel needs, starting with the
   UTF-8 byte order mark and ending lines with `\r\n`. `read_csv(path)` reads that, plain UTF-8,
   or the legacy Arabic code page `cp1256` that older exports use. `detect_encoding()` and
