@@ -48,7 +48,7 @@ def column_widths(rows, headers=None):
             widths[index] = max(widths[index], width(cell))
     if headers:
         for index, header in enumerate(headers):
-            widths[index] = max(widths[index], width(str(header)))
+            widths[index] = max(widths[index], width(_one_line(header)))
     return widths
 
 
@@ -94,8 +94,8 @@ def table(rows, headers=None, aligns=None, style="plain", max_width=None, fill="
     if headers:
         parts = []
         for index in range(count):
-            header = headers[index] if index < len(headers) else ""
-            text = truncate(str(header), widths[index]) if max_width else str(header)
+            header = _one_line(headers[index] if index < len(headers) else "")
+            text = truncate(header, widths[index]) if max_width else header
             parts.append(pad(text, widths[index], aligns[index] if index < len(aligns) else "left", fill))
         lines.append(_row(parts, box, fill))
         if box:

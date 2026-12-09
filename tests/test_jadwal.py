@@ -131,6 +131,25 @@ def test_a_cell_with_a_tab_stays_on_one_line():
     assert "\t" not in rendered, rendered
 
 
+def test_a_header_with_a_line_break_stays_on_one_line():
+    # #12: a header must be flattened exactly like a cell, or the header row
+    # splits and the rule under it no longer lines up.
+    rendered = table([["a", "2"]], headers=["x\r\ny", "n"])
+    assert rendered == "x y  n\n───  ─\na    2"
+
+
+def test_a_header_with_a_tab_stays_on_one_line():
+    rendered = table([["a", "2"]], headers=["x\ty", "n"])
+    assert rendered == "x y  n\n───  ─\na    2"
+
+
+def test_column_widths_measure_a_flattened_header():
+    # The caller who sizes the table before drawing it must see the same
+    # widths the renderer uses.
+    assert column_widths([["a", "2"]], headers=["x\r\ny", "n"]) == [3, 1]
+    assert column_widths([["a", "2"]], headers=["x\ty", "n"]) == [3, 1]
+
+
 def test_a_boxed_table_has_a_border():
     rendered = table(ROWS, style="box")
     assert rendered.splitlines()[0].startswith("\u250c")
