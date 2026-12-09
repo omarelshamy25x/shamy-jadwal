@@ -285,6 +285,28 @@ def test_the_cli_renders_a_csv_as_a_table(tmp_path):
     assert len({width(line) for line in out.stdout.strip().splitlines()}) == 1
 
 
+def test_the_cli_can_cap_a_table_column_width(tmp_path):
+    path = tmp_path / "wide.csv"
+    write_csv(path, [["هذا نص طويل جدا يحتاج الى قص"]])
+    uncapped = _run([sys.executable, "-m", "shamy_jadwal", "--table", str(path)],
+                    capture_output=True, check=True)
+    capped = _run([sys.executable, "-m", "shamy_jadwal", "--table", str(path), "--max-width", "20"],
+                  capture_output=True, check=True)
+    assert uncapped.stdout == table(read_csv(path)) + "\n"
+    assert width(capped.stdout.rstrip("\n")) <= 20
+    assert "…" in capped.stdout
+
+
+@pytest.mark.parametrize("value", ["0", "-1"])
+def test_the_cli_rejects_nonpositive_max_width(tmp_path, value):
+    path = tmp_path / "data.csv"
+    write_csv(path, [["value"]])
+    out = _run([sys.executable, "-m", "shamy_jadwal", "--table", str(path), "--max-width", value],
+               capture_output=True)
+    assert out.returncode == 2
+    assert "--max-width" in out.stderr
+
+
 def test_the_cli_renders_a_header_wider_than_its_data(tmp_path):
     path = tmp_path / "data.csv"
     write_csv(path, [["a", "1"]], headers=["name", "number", "note"])

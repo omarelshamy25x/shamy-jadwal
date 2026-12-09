@@ -1,6 +1,7 @@
 """Command line entry point.
 
     shamy-jadwal --table data.csv            render a CSV as an aligned table
+    shamy-jadwal --table data.csv --max-width 20  cap each column at 20 cells
     shamy-jadwal --width "مُحَمَّد"          how many cells the text takes
     shamy-jadwal --check-csv data.csv        the encoding and whether it has a BOM
     shamy-jadwal --fix-csv in.csv out.csv    rewrite it so Excel opens it
@@ -31,18 +32,21 @@ def main(argv=None) -> int:
     parser.add_argument("--table", metavar="CSV", help="render this CSV as a table")
     parser.add_argument("--style", default="plain", choices=["plain", "box"], help="table style")
     parser.add_argument("--headers", action="store_true", help="treat the first CSV row as headers")
+    parser.add_argument("--max-width", type=int, metavar="N", help="cap each table column at N cells")
     parser.add_argument("--width", action="store_true", help="print the display width of the text")
     parser.add_argument("--check-csv", metavar="CSV", help="report the encoding and the byte order mark")
     parser.add_argument("--fix-csv", nargs=2, metavar=("IN", "OUT"), help="rewrite a CSV with a byte order mark")
     parser.add_argument("--version", action="version", version="shamy-jadwal " + __version__)
     args = parser.parse_args(argv)
+    if args.max_width is not None and args.max_width < 1:
+        parser.error("--max-width must be a positive integer")
 
     try:
         if args.table:
             rows = read_csv(args.table)
             headers = rows[0] if args.headers and rows else None
             body = rows[1:] if headers else rows
-            sys.stdout.write(table(body, headers=headers, style=args.style) + "\n")
+            sys.stdout.write(table(body, headers=headers, style=args.style, max_width=args.max_width) + "\n")
             return 0
         if args.check_csv:
             with open(args.check_csv, "rb") as handle:
