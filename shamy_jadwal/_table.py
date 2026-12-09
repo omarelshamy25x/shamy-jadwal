@@ -93,7 +93,8 @@ def table(rows, headers=None, aligns=None, style="plain", max_width=None, fill="
         lines.append(_rule(box["top"], widths, fill))
     if headers:
         parts = []
-        for index, header in enumerate(headers):
+        for index in range(count):
+            header = headers[index] if index < len(headers) else ""
             text = truncate(str(header), widths[index]) if max_width else str(header)
             parts.append(pad(text, widths[index], aligns[index] if index < len(aligns) else "left", fill))
         lines.append(_row(parts, box, fill))

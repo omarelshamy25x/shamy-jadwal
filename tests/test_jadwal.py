@@ -188,6 +188,14 @@ def test_a_header_wider_than_the_rows_renders_every_column():
     assert len({width(line) for line in rendered.splitlines()}) == 1
 
 
+@pytest.mark.parametrize("style", ["plain", "box"])
+def test_a_header_shorter_than_the_rows_spans_every_column(style):
+    rendered = table([["a", "b"]], headers=["name"], style=style)
+    assert len({width(line) for line in rendered.splitlines()}) == 1, rendered
+    if style == "box":
+        assert rendered.splitlines()[1].endswith("│"), rendered
+
+
 def test_headers_alone_render_a_header_row():
     rendered = table([], headers=["x", "y"])
     assert "x" in rendered and "y" in rendered
