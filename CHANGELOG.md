@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A header list shorter than the data now gets an empty header cell for every column, so the header row and the box border stay aligned (#8). The CLI takes `--max-width N` to cap each table column (#3).
 - A line break or a tab inside a cell becomes a space before a table is measured and drawn, so
   one cell cannot split its row or make the columns drift. In #6.
 - `table()` no longer raises `IndexError` when the header row has more columns than the data.
