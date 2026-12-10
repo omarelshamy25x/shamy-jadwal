@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- `width()` counts the embedding, override and isolate controls (U+202A to U+202E,
+  U+2066 to U+2069) and the variation selectors (U+FE00 to U+FE0F) as zero, so a cell wrapped
+  in direction controls measures what it draws. A narrow symbol followed by U+FE0F (emoji
+  presentation, such as a heart) still measures two cells, as terminals draw it; an emoji that is
+  already wide no longer gains a third cell from the selector.
 - A header list shorter than the data now gets an empty header cell for every column, so the header row and the box border stay aligned (#8). The CLI takes `--max-width N` to cap each table column (#3).
 - A line break or a tab inside a cell becomes a space before a table is measured and drawn, so
   one cell cannot split its row or make the columns drift. In #6.

@@ -20,6 +20,14 @@ _ZERO_WIDTH = set(
     "\u061c\ufeff"
 )
 
+#: The direction controls that embed, override or isolate a run (U+202A to U+202E and
+#: U+2066 to U+2069), and the variation selectors (U+FE00 to U+FE0F). None of them draws a
+#: glyph. They are listed rather than taken from the whole ``Cf`` category, because ``Cf`` also
+#: holds Arabic signs that do draw, such as the number sign U+0600.
+_ZERO_WIDTH.update(chr(code) for code in range(0x202A, 0x202F))
+_ZERO_WIDTH.update(chr(code) for code in range(0x2066, 0x206A))
+_ZERO_WIDTH.update(chr(code) for code in range(0xFE00, 0xFE10))
+
 #: The characters that do take a cell, counted here so the common Arabic ranges do not depend
 #: on :mod:`unicodedata` agreeing about them.
 _WIDE = set()
@@ -40,14 +48,31 @@ def char_width(char: str) -> int:
     return 1
 
 
+#: VARIATION SELECTOR-16 asks for emoji presentation: a narrow symbol such as U+2764 (heart)
+#: followed by it is drawn as a two-cell emoji. On its own it takes no cell.
+_EMOJI_PRESENTATION = "\ufe0f"
+
+
+def _sizes(text: str):
+    """Yield ``(char, cells)`` for each character of ``text``, as a terminal draws them."""
+    previous = 0
+    for char in text:
+        size = char_width(char)
+        if char == _EMOJI_PRESENTATION and previous == 1:
+            size = 1  # widens the narrow symbol before it to two cells
+        yield char, size
+        previous = size if size else previous
+
+
 def width(text: str) -> int:
     """The number of cells ``text`` occupies when a terminal draws it.
 
-    ``مُحَمَّد`` is four cells, not eight: the marks ride on the letters.
+    ``مُحَمَّد`` is four cells, not eight: the marks ride on the letters. A narrow symbol
+    followed by VARIATION SELECTOR-16, such as a heart emoji, is two cells.
     """
     if not isinstance(text, str):
         raise TypeError("width() expects a str, got %s" % type(text).__name__)
-    return sum(char_width(char) for char in text)
+    return sum(size for _char, size in _sizes(text))
 
 
 def truncate(text: str, limit: int, ellipsis: str = "\u2026") -> str:
@@ -70,8 +95,7 @@ def truncate(text: str, limit: int, ellipsis: str = "\u2026") -> str:
 def _cut(text: str, limit: int) -> str:
     total = 0
     out = []
-    for char in text:
-        size = char_width(char)
+    for char, size in _sizes(text):
         if total + size > limit:
             break
         out.append(char)
