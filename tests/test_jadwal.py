@@ -282,6 +282,45 @@ def test_a_written_csv_reads_back_the_same(tmp_path):
     assert rows[1] == ["محمد", "٣", "القاهرة"]
 
 
+def test_the_default_file_is_one_utf8_bom_and_crlf_line_endings(tmp_path):
+    # The file Excel needs must not change: one UTF-8 BOM, then CRLF rows.
+    path = tmp_path / "out.csv"
+    write_csv(path, [["محمد", "1"]], headers=["الاسم", "n"])
+    assert path.read_bytes() == (
+        b"\xef\xbb\xbf" + "الاسم,n\r\nمحمد,1\r\n".encode("utf-8")
+    )
+
+
+def test_cp1256_is_written_at_the_default_bom_and_reads_back(tmp_path):
+    # #15: the legacy code page cannot carry a UTF-8 BOM, but asking for it must
+    # write the file rather than raise, and read_csv must give the same rows back.
+    path = tmp_path / "legacy_out.csv"
+    rows = [["محمد", "1"], ["أحمد", "2"]]
+    write_csv(path, rows, headers=["الاسم", "n"], encoding="cp1256")
+    raw = path.read_bytes()
+    assert not raw.startswith(b"\xef\xbb\xbf")
+    assert detect_encoding(raw) == "cp1256"
+    assert read_csv(path) == [["الاسم", "n"], ["محمد", "1"], ["أحمد", "2"]]
+
+
+def test_utf8_sig_writes_exactly_one_bom(tmp_path):
+    # #15: utf-8-sig already writes a BOM; bom=True must not write a second one.
+    path = tmp_path / "sig.csv"
+    write_csv(path, [["a", "b"]], encoding="utf-8-sig")
+    raw = path.read_bytes()
+    assert raw.startswith(b"\xef\xbb\xbf")
+    assert not raw.startswith(b"\xef\xbb\xbf\xef\xbb\xbf")
+    assert raw.count(b"\xef\xbb\xbf") == 1
+
+
+def test_utf8_sig_without_a_bom_is_rejected(tmp_path):
+    # #15: encoding and bom contradict each other; reject the pair by name.
+    path = tmp_path / "sig_no_bom.csv"
+    with pytest.raises(ValueError, match="utf-8-sig.*byte order mark"):
+        write_csv(path, [["a"]], encoding="utf-8-sig", bom=False)
+    assert not path.exists()
+
+
 def test_the_bom_can_be_left_off(tmp_path):
     path = tmp_path / "out.csv"
     write_csv(path, ROWS, bom=False)
