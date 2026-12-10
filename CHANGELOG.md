@@ -1,6 +1,19 @@
 # Changelog
 
-## Unreleased
+## 0.1.2 - 2026-12-10
+
+- `char_width()` is memoised, so measuring a table no longer asks `unicodedata` about the same
+  letter once per cell: `width()` is about 4x faster (104,000 to 396,000 short strings a second
+  on the benchmark machine).
+- The package ships `py.typed`, so a type checker reads the annotations instead of ignoring them,
+  and CI runs `mypy` on the package (one missing annotation and one unused table removed).
+- `__version__` now matches the released version; it had stayed at 0.1.0 while 0.1.1 shipped.
+- The README said "36 tests" long after the suite had grown; it now says 75.
+- `benchmarks/compare.py` measures `width()` against wcwidth, and the README section
+  "How it compares" reports what it printed.
+- The PyPI page now carries the full trove classifiers (development status, Python 3.8 to 3.13,
+  `Typing :: Typed`, Arabic, text processing, console), a PEP 639 `MIT` license expression, and
+  Documentation, Changelog and Issues links.
 
 - `width()` counts the embedding, override and isolate controls (U+202A to U+202E,
   U+2066 to U+2069) and the variation selectors (U+FE00 to U+FE0F) as zero, so a cell wrapped

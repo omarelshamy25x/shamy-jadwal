@@ -367,7 +367,7 @@ def test_the_docstring_examples_run():
 
 
 def test_the_version_is_declared():
-    assert shamy_jadwal.__version__ == "0.1.0"
+    assert shamy_jadwal.__version__ == "0.1.2"
 
 
 # --- command line ----------------------------------------------------------

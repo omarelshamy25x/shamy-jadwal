@@ -81,6 +81,21 @@ $ shamy-jadwal --fix-csv old.csv new.csv
 - **The byte order mark is a Windows-Excel fix, not a standard.** Some tools dislike a BOM in a
   CSV. `bom=False` writes without it.
 
+## How it compares
+
+`benchmarks/compare.py` measures `width()` against [wcwidth](https://github.com/jquast/wcwidth)'s
+`wcswidth()`:
+
+| task | shamy-jadwal | wcwidth | ratio |
+| --- | ---: | ---: | ---: |
+| measure a string | 396,000/s | 8,585,000/s | 0.05x |
+
+Measured on a shared container on 2026-12-10; rerun the script for your own. wcwidth is a
+precomputed table, which is why it wins, and it is the right choice if measuring strings is the
+only thing you need. `width()` answers the Arabic cases itself, needs no data file, and comes with
+the alignment and the CSV side. In absolute terms the difference is about 2 ms on a 1,000-cell
+table, once.
+
 ## Tests
 
 ```

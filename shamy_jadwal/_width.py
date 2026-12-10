@@ -9,6 +9,7 @@ reader sees, not the number of code points.
 from __future__ import annotations
 
 import unicodedata
+from functools import lru_cache
 
 #: Characters that occupy no cell: the Arabic vowel marks and the Quranic annotation marks.
 _ZERO_WIDTH = set(
@@ -28,11 +29,7 @@ _ZERO_WIDTH.update(chr(code) for code in range(0x202A, 0x202F))
 _ZERO_WIDTH.update(chr(code) for code in range(0x2066, 0x206A))
 _ZERO_WIDTH.update(chr(code) for code in range(0xFE00, 0xFE10))
 
-#: The characters that do take a cell, counted here so the common Arabic ranges do not depend
-#: on :mod:`unicodedata` agreeing about them.
-_WIDE = set()
-
-
+@lru_cache(maxsize=None)
 def char_width(char: str) -> int:
     """The number of cells ``char`` occupies: 0, 1 or 2.
 

@@ -1,27 +1,44 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "shamy-jadwal"
-version = "0.1.1"
+version = "0.1.2"
 description = "Tables that line up with Arabic in them, and CSV files Excel can open: display width, alignment and UTF-8 with a byte order mark. Pure Python."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Omar Elshamy" }]
 requires-python = ">=3.8"
 keywords = ["arabic", "table", "csv", "rtl", "terminal", "excel", "i18n", "text"]
 classifiers = [
-    "Programming Language :: Python :: 3",
-    "Operating System :: OS Independent",
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
     "Natural Language :: Arabic",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Libraries :: Python Modules",
     "Topic :: Text Processing :: Linguistic",
+    "Typing :: Typed",
+    "Environment :: Console",
 ]
 
 [project.urls]
 Homepage = "https://github.com/omarelshamy25x/shamy-jadwal"
+Documentation = "https://omarelshamy25x.github.io/shamy/"
 Source = "https://github.com/omarelshamy25x/shamy-jadwal"
+Changelog = "https://github.com/omarelshamy25x/shamy-jadwal/blob/main/CHANGELOG.md"
 Issues = "https://github.com/omarelshamy25x/shamy-jadwal/issues"
+PyPI = "https://pypi.org/project/shamy-jadwal/"
+
 
 [project.scripts]
 shamy-jadwal = "shamy_jadwal.__main__:main"
@@ -31,6 +48,12 @@ test = ["pytest>=7"]
 
 [tool.setuptools]
 packages = ["shamy_jadwal"]
+
+[tool.setuptools.package-data]
+shamy_jadwal = ["py.typed"]
+
+[tool.mypy]
+files = ["shamy_jadwal"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

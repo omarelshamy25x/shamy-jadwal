@@ -20,7 +20,7 @@ from ._csv import BOM, LEGACY, detect_encoding, has_bom, read_csv, to_csv_text, 
 from ._table import column_widths, table
 from ._width import char_width, pad, truncate, width
 
-__version__ = "0.1.0"
+__version__ = "0.1.2"
 
 __all__ = [
     "table",
