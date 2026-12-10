@@ -391,3 +391,35 @@ def test_the_cli_fixes_a_csv(tmp_path):
     out = _run([sys.executable, "-m", "shamy_jadwal", "--fix-csv", str(source), str(target)], capture_output=True, check=True)
     assert "byte order mark" in out.stdout
     assert has_bom(target)
+
+
+@pytest.mark.parametrize("option", ["--table", "--check-csv"])
+def test_the_cli_names_the_option_for_a_missing_csv(tmp_path, option):
+    missing = tmp_path / "missing.csv"
+    out = _run([sys.executable, "-m", "shamy_jadwal", option, str(missing)], capture_output=True)
+    assert out.returncode == 1
+    assert option in out.stderr
+    assert "no such file" in out.stderr
+    assert str(missing) in out.stderr
+    assert "[Errno" not in out.stderr
+
+
+def test_the_cli_names_the_missing_fix_csv_source(tmp_path):
+    missing = tmp_path / "missing.csv"
+    target = tmp_path / "out.csv"
+    out = _run([sys.executable, "-m", "shamy_jadwal", "--fix-csv", str(missing), str(target)], capture_output=True)
+    assert out.returncode == 1
+    assert "--fix-csv" in out.stderr
+    assert "no such file" in out.stderr
+    assert str(missing) in out.stderr
+    assert "[Errno" not in out.stderr
+
+
+@pytest.mark.parametrize("option", ["--table", "--check-csv"])
+def test_the_cli_names_the_option_for_a_directory(tmp_path, option):
+    out = _run([sys.executable, "-m", "shamy_jadwal", option, str(tmp_path)], capture_output=True)
+    assert out.returncode == 1
+    assert option in out.stderr
+    assert "directory" in out.stderr
+    assert str(tmp_path) in out.stderr
+    assert "[Errno" not in out.stderr
