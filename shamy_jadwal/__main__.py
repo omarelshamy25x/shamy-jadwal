@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 
 from . import (
@@ -21,6 +22,14 @@ from . import (
     width,
     write_csv,
 )
+
+
+def _require_csv_path(option: str, path: str) -> None:
+    """Refuse paths the CLI cannot use as a CSV file, in the CLI's own voice."""
+    if os.path.isdir(path):
+        raise ValueError("%s: expected a file, got a directory: '%s'" % (option, path))
+    if not os.path.exists(path):
+        raise ValueError("%s: no such file: '%s'" % (option, path))
 
 
 def main(argv=None) -> int:
@@ -43,12 +52,14 @@ def main(argv=None) -> int:
 
     try:
         if args.table:
+            _require_csv_path("--table", args.table)
             rows = read_csv(args.table)
             headers = rows[0] if args.headers and rows else None
             body = rows[1:] if headers else rows
             sys.stdout.write(table(body, headers=headers, style=args.style, max_width=args.max_width) + "\n")
             return 0
         if args.check_csv:
+            _require_csv_path("--check-csv", args.check_csv)
             with open(args.check_csv, "rb") as handle:
                 raw = handle.read()
             sys.stdout.write(
@@ -57,6 +68,7 @@ def main(argv=None) -> int:
             return 0
         if args.fix_csv:
             source, target = args.fix_csv
+            _require_csv_path("--fix-csv", source)
             rows = read_csv(source)
             write_csv(target, rows)
             sys.stdout.write("wrote %s with a byte order mark\n" % target)
