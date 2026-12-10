@@ -5,12 +5,13 @@ order mark. Without it, Arabic arrives as question marks or mojibake, and the pe
 file concludes the data is broken. With it, everything works, and the file is still plain UTF-8
 for every other program.
 
-This module writes that file, and reads whatever you have: a BOM, plain UTF-8, or the legacy
-Arabic code page cp1256 that older exports use.
+This module writes that file, writes the legacy Arabic code page cp1256 that older exports
+use, and reads whatever you have: a BOM, plain UTF-8, or cp1256.
 """
 
 from __future__ import annotations
 
+import codecs
 import csv
 import io
 
@@ -24,12 +25,28 @@ LEGACY = "cp1256"
 def write_csv(path, rows, headers=None, bom: bool = True, encoding: str = "utf-8", newline: str = "\r\n") -> str:
     """Write ``rows`` to ``path`` as a CSV Excel will open correctly.
 
-    With ``bom`` (the default) the file starts with the UTF-8 byte order mark, which is the one
-    thing that makes Excel read Arabic instead of the system code page. ``newline`` defaults to
-    ``\\r\\n`` because that is what the spreadsheet programs expect. Returns the path.
+    ``encoding`` chooses the codec and is authoritative. ``bom`` asks for the UTF-8 byte
+    order mark, which is the one thing that makes Excel read Arabic instead of the system code
+    page; it only applies where a BOM makes sense. ``utf-8-sig`` already writes exactly one BOM,
+    so none is added, and a non-UTF-8 code page such as cp1256 cannot carry a UTF-8 BOM and is
+    written without one. ``utf-8-sig`` with ``bom=False`` is a contradiction and raises
+    ``ValueError``. ``newline`` defaults to ``\\r\\n`` because that is what the spreadsheet
+    programs expect. Returns the path.
     """
+    codec = codecs.lookup(encoding).name
+    if codec == "utf-8-sig":
+        if not bom:
+            raise ValueError(
+                "encoding='utf-8-sig' writes one byte order mark by itself; "
+                "bom=False contradicts it (use encoding='utf-8' for no BOM)"
+            )
+        write_bom = False  # the utf-8-sig codec writes the one BOM
+    elif codec == "utf-8":
+        write_bom = bom
+    else:
+        write_bom = False  # this BOM is UTF-8-only; other code pages cannot carry it
     with open(path, "w", encoding=encoding, newline="") as handle:
-        if bom:
+        if write_bom:
             handle.write(BOM)
         writer = csv.writer(handle, lineterminator=newline)
         if headers:

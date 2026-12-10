@@ -48,10 +48,12 @@ The other libraries in this family: shamy-arabic-nlp (normalization and Arabizi)
   string with marks is never cut in the middle of a letter's marks.
 - `table(rows, headers=None, aligns=None, style="plain", max_width=None)` renders an aligned
   table, `style="box"` for a border, and `column_widths()` gives the widths it used.
-- `write_csv(path, rows, headers=None, bom=True)` writes the file Excel needs, starting with the
-  UTF-8 byte order mark and ending lines with `\r\n`. `read_csv(path)` reads that, plain UTF-8,
-  or the legacy Arabic code page `cp1256` that older exports use. `detect_encoding()` and
-  `has_bom()` answer what a file is.
+- `write_csv(path, rows, headers=None, bom=True, encoding="utf-8")` writes the file Excel
+  needs, starting with the UTF-8 byte order mark and ending lines with `\r\n`. `encoding` picks
+  the codec: `utf-8-sig` writes exactly one BOM, and `cp1256` is written without one because
+  that code page cannot carry a UTF-8 BOM (`bom=False` with `utf-8-sig` is an error).
+  `read_csv(path)` reads that, plain UTF-8, or the legacy Arabic code page `cp1256` that older
+  exports use. `detect_encoding()` and `has_bom()` answer what a file is.
 
 Command line:
 
