@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=77"]
+requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,14 +7,14 @@ name = "shamy-jadwal"
 version = "0.1.2"
 description = "Tables that line up with Arabic in them, and CSV files Excel can open: display width, alignment and UTF-8 with a byte order mark. Pure Python."
 readme = "README.md"
-license = "MIT"
-license-files = ["LICENSE"]
+license = { text = "MIT" }
 authors = [{ name = "Omar Elshamy" }]
 requires-python = ">=3.8"
 keywords = ["arabic", "table", "csv", "rtl", "terminal", "excel", "i18n", "text"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
     "Natural Language :: Arabic",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
