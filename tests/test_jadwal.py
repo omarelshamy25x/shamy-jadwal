@@ -462,3 +462,57 @@ def test_the_cli_names_the_option_for_a_directory(tmp_path, option):
     assert "directory" in out.stderr
     assert str(tmp_path) in out.stderr
     assert "[Errno" not in out.stderr
+
+
+def test_the_cli_asks_for_a_mode():
+    out = _run([sys.executable, "-m", "shamy_jadwal"], input="", capture_output=True)
+    assert out.returncode == 2
+    assert "nothing to do" in out.stderr
+    assert out.stdout == ""
+
+
+def test_the_cli_reports_an_unwritable_target_as_an_error(tmp_path):
+    source = tmp_path / "in.csv"
+    source.write_text("name\nمحمد\n", encoding="utf-8")
+    target = tmp_path / "missing-directory" / "out.csv"
+    out = _run([sys.executable, "-m", "shamy_jadwal", "--fix-csv", str(source), str(target)], capture_output=True)
+    assert out.returncode == 1
+    assert out.stderr.startswith("error: ")
+    assert out.stdout == ""
+
+
+def test_to_csv_text_puts_the_header_row_first_after_the_mark():
+    text = to_csv_text([["محمد", "3"]], headers=["name", "n"], bom=True)
+    assert text.startswith(BOM)
+    assert text.splitlines()[1:] == ["محمد,3"]
+
+
+def test_read_csv_drops_the_byte_order_mark_from_the_first_cell(tmp_path):
+    path = tmp_path / "marked.csv"
+    path.write_bytes(BOM.encode("utf-8") + "name\nمحمد\n".encode("utf-8"))
+    assert read_csv(path) == [["name"], ["محمد"]]
+
+
+def test_a_table_refuses_aligns_that_do_not_match_its_columns():
+    with pytest.raises(ValueError, match="aligns has 1 entries for 2 columns"):
+        table([["محمد", "3"]], aligns=["left"])
+
+
+def test_a_wide_character_takes_two_cells():
+    assert char_width("日") == 2
+    assert width("محمد日") == 6
+
+
+def test_truncate_cuts_without_an_ellipsis_when_the_limit_is_too_small_for_one():
+    assert truncate("محمد", 1) == "م"
+    assert truncate("محمد", 0) == ""
+
+
+def test_a_table_takes_one_alignment_for_every_column():
+    assert table([["محمد", "3"], ["علي", "12"]], aligns="right") == "محمد   3\n علي  12"
+
+
+def test_a_combining_mark_takes_no_cell():
+    assert char_width("\u064e") == 0
+    assert char_width("\u0301") == 0
+    assert width("مُ") == 1

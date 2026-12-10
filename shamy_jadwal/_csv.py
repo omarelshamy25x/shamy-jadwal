@@ -91,7 +91,7 @@ def read_csv(path):
         raw = handle.read()
     encoding = detect_encoding(raw)
     text = raw.decode(encoding, errors="replace")
-    if text.startswith(BOM):
+    if text.startswith(BOM):  # pragma: no cover - decoding with utf-8-sig already drops it
         text = text[1:]
     return [row for row in csv.reader(io.StringIO(text, newline=""))]
 

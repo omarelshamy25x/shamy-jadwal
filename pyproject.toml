@@ -45,7 +45,7 @@ PyPI = "https://pypi.org/project/shamy-jadwal/"
 shamy-jadwal = "shamy_jadwal.__main__:main"
 
 [project.optional-dependencies]
-test = ["pytest>=7"]
+test = ["pytest>=7", "pytest-cov>=5"]
 
 [tool.setuptools]
 packages = ["shamy_jadwal"]
@@ -55,6 +55,16 @@ shamy_jadwal = ["py.typed"]
 
 [tool.mypy]
 files = ["shamy_jadwal"]
+
+[tool.coverage.run]
+# Only the package counts; the tests are the instrument, not the subject.
+source = ["shamy_jadwal"]
+# The CLI tests run the package as a subprocess, so the coverage has to follow them there.
+# This works on Linux and macOS, which is why the gate has its own Linux job in CI.
+patch = ["subprocess"]
+
+[tool.coverage.report]
+fail_under = 98
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

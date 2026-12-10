@@ -100,11 +100,12 @@ table, once.
 ## Tests
 
 ```
-python -m pip install pytest
+python -m pip install -e .[test]
 pytest -q
 ```
 
-36 tests, on Python 3.8 to 3.13 and Windows.
+On Python 3.8 to 3.13 and Windows. The suite covers every line of the package, the command
+line included (the CLI tests run it as a subprocess); `pytest --cov` fails under 98%.
 
 ## License
 

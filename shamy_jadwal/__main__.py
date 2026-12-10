@@ -82,7 +82,7 @@ def main(argv=None) -> int:
         return 1
 
     parser.error("nothing to do: pass --table, --width, --check-csv or --fix-csv")
-    return 2
+    return 2  # pragma: no cover - parser.error exits
 
 
 if __name__ == "__main__":
