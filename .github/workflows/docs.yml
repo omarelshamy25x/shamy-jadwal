@@ -3,6 +3,8 @@ name: docs
 on:
   push:
     branches: [main]
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -25,10 +27,11 @@ jobs:
       - run: pip install pdoc .
       - name: Build the API reference
         run: |
+          VERSION=$(python -c "import shamy_jadwal; print(shamy_jadwal.__version__)")
           pdoc -o site ./shamy_jadwal \
             --logo https://omarelshamy25x.github.io/shamy/icon-192.png \
             --logo-link https://omarelshamy25x.github.io/shamy/ \
-            --footer-text "shamy-jadwal - part of the shamy family: https://omarelshamy25x.github.io/shamy/"
+            --footer-text "shamy-jadwal $VERSION - part of the shamy family: https://omarelshamy25x.github.io/shamy/"
       - run: touch site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
