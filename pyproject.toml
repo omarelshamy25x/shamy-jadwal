@@ -33,7 +33,8 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://github.com/omarelshamy25x/shamy-jadwal"
-Documentation = "https://omarelshamy25x.github.io/shamy/"
+Documentation = "https://omarelshamy25x.github.io/shamy-jadwal/"
+Hub = "https://omarelshamy25x.github.io/shamy/"
 Source = "https://github.com/omarelshamy25x/shamy-jadwal"
 Changelog = "https://github.com/omarelshamy25x/shamy-jadwal/blob/main/CHANGELOG.md"
 Issues = "https://github.com/omarelshamy25x/shamy-jadwal/issues"
