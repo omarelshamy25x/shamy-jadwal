@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "shamy-jadwal"
-version = "0.1.2"
+version = "0.1.3"
 description = "Tables that line up with Arabic in them, and CSV files Excel can open: display width, alignment and UTF-8 with a byte order mark. Pure Python."
 readme = "README.md"
 license = { text = "MIT" }

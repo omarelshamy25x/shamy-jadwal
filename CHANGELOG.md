@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.3 - 2026-12-11
+
+- Building from the sdist no longer asks for setuptools 77, which does not run on Python 3.8.
+  The build requirement is setuptools 61 again and the license is the classic field plus the MIT
+  classifier, so a Python 3.8 machine can build this release from source; 0.1.2 could not.
+- The API reference is published at https://omarelshamy25x.github.io/shamy-jadwal/ and rebuilt on
+  every push and every release.
+- The examples in the README run as doctests in CI, on every supported Python.
+- The suite covers every line of the package, the command line included, and the build fails
+  under 98%.
+
 ## 0.1.2 - 2026-12-10
 
 - `char_width()` is memoised, so measuring a table no longer asks `unicodedata` about the same
