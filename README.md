@@ -56,15 +56,44 @@ The other libraries in this family: shamy-arabic-nlp (normalization and Arabizi)
   `read_csv(path)` reads that, plain UTF-8, or the legacy Arabic code page `cp1256` that older
   exports use. `detect_encoding()` and `has_bom()` answer what a file is.
 
-Command line:
+## Command line
 
 ```
 $ shamy-jadwal --width "مُحَمَّد"
 4
+
+$ shamy-jadwal --table data.csv --headers
+name  n
+────  ──
+محمد  3
+علي   12
+
 $ shamy-jadwal --table data.csv --headers --style box
-$ shamy-jadwal --check-csv data.csv
+┌──────┬────┐
+│ name │ n  │
+├──────┼────┤
+│ محمد │ 3  │
+│ علي  │ 12 │
+└──────┴────┘
+
+$ shamy-jadwal --table data.csv --headers --max-width 3
+na…  n
+───  ──
+مح…  3
+علي  12
+
+$ shamy-jadwal --check-csv export.csv
+encoding: utf-8-sig
+bom: yes
+
 $ shamy-jadwal --fix-csv old.csv new.csv
+wrote new.csv with a byte order mark
 ```
+
+`--max-width` takes a positive integer: `0` and negative values are refused rather than quietly
+rendered. The exit code is `0` when it worked, `1` when the file is missing or the input cannot be
+read (`error: ...` on standard error, no traceback), and `2` for a usage mistake such as an unknown
+flag or a mode that was left out.
 
 ## What it does not do
 
