@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- `table()` validates `max_width` instead of silently emptying the table: `None` or a positive
+  `int` is accepted, `0` and negative values raise `ValueError`, and `bool` or any other
+  non-`int` raises `TypeError`, with the argument named in the message. The command line already
+  refused anything below 1, so the two surfaces now agree. **Behaviour change:** `max_width=0`
+  used to mean "no cap" and now raises, because the library and the CLI should not disagree
+  about what is valid (#11).
+
 ## 0.1.3 - 2026-12-11
 
 - Building from the sdist no longer asks for setuptools 77, which does not run on Python 3.8.
