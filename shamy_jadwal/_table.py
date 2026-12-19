@@ -66,6 +66,14 @@ def table(rows, headers=None, aligns=None, style="plain", max_width=None, fill="
     """
     if style not in STYLES:
         raise ValueError("unknown style %r; use %s" % (style, ", ".join(sorted(STYLES))))
+    # The CLI already refuses anything below 1, so the library agrees with it
+    # instead of silently emptying the table (#11). bool is an int subclass and
+    # `True` would cap every column at one cell, so it is refused too.
+    if max_width is not None:
+        if isinstance(max_width, bool) or not isinstance(max_width, int):
+            raise TypeError(f"max_width must be a positive int or None, got {max_width!r}")
+        if max_width < 1:
+            raise ValueError(f"max_width must be a positive int or None, got {max_width}")
     rows = list(rows)  # Materialize because column sizing and rendering both traverse it.
     cells, count = _cells(rows, headers)
     if not count:
