@@ -12,12 +12,15 @@ import unicodedata
 from functools import lru_cache
 
 #: Characters that occupy no cell: the Arabic vowel marks and the Quranic annotation marks.
+#: The signs in the same block that draw on their own are left out, because a terminal gives
+#: them a cell: the end of ayah U+06DD, the rub el hizb U+06DE, the small waw U+06E5, the small
+#: yeh U+06E6 and the place of sajdah U+06E9.
 _ZERO_WIDTH = set(
     "\u0610\u0611\u0612\u0613\u0614\u0615\u0616\u0617\u0618\u0619\u061a"
     "\u064b\u064c\u064d\u064e\u064f\u0650\u0651\u0652\u0653\u0654\u0655\u0656\u0657"
     "\u0658\u0659\u065a\u065b\u065c\u065d\u065e\u065f\u0670\u06d6\u06d7\u06d8\u06d9"
-    "\u06da\u06db\u06dc\u06dd\u06de\u06df\u06e0\u06e1\u06e2\u06e3\u06e4\u06e5\u06e6"
-    "\u06e7\u06e8\u06e9\u06ea\u06eb\u06ec\u06ed\u0640\u200b\u200c\u200d\u200e\u200f"
+    "\u06da\u06db\u06dc\u06df\u06e0\u06e1\u06e2\u06e3\u06e4"
+    "\u06e7\u06e8\u06ea\u06eb\u06ec\u06ed\u0640\u200b\u200c\u200d\u200e\u200f"
     "\u061c\ufeff"
 )
 

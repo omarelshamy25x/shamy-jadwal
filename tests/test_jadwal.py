@@ -68,6 +68,20 @@ def test_a_variation_selector_takes_no_cell():
     assert width("\U0001f600\ufe0f") == 2
 
 
+def test_quranic_signs_that_draw_take_one_cell():
+    # end of ayah, rub el hizb, small waw, small yeh, place of sajdah
+    for sign in ("\u06dd", "\u06de", "\u06e5", "\u06e6", "\u06e9"):
+        assert char_width(sign) == 1, "U+%04X" % ord(sign)
+    # the annotation marks around them still ride on a letter
+    for mark in ("\u06d6", "\u06dc", "\u06df", "\u06e4", "\u06e7", "\u06e8", "\u06ea"):
+        assert char_width(mark) == 0, "U+%04X" % ord(mark)
+
+
+def test_a_quranic_sign_does_not_push_a_column():
+    lines = table([["\u06de", "x"], ["ab", "y"]]).split("\n")
+    assert lines == ["\u06de   x", "ab  y"]
+
+
 def test_emoji_presentation_keeps_a_narrow_symbol_at_two_cells():
     # a heart, a sun and a check mark are narrow to unicodedata but drawn as emoji with U+FE0F
     for symbol in ("\u2764", "\u2600", "\u2714"):
