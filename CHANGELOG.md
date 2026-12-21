@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `width()` counts the Quranic signs that draw on their own as one cell instead of zero: the end
+  of ayah, the rub el hizb, the small waw, the small yeh and the place of sajdah. A cell that
+  held one was over-padded and its row drifted by a cell.
 - `table()` validates `max_width` instead of silently emptying the table: `None` or a positive
   `int` is accepted, `0` and negative values raise `ValueError`, and `bool` or any other
   non-`int` raises `TypeError`, with the argument named in the message. The command line already
