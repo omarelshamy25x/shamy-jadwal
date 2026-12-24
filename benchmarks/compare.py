@@ -10,6 +10,7 @@ per second, best of five runs, on the machine you run it on.
 
 import sys
 import time
+from importlib.metadata import version
 
 import wcwidth
 
@@ -34,6 +35,7 @@ def main():
     print("| task | shamy-jadwal | wcwidth | ratio |")
     print("| --- | ---: | ---: | ---: |")
     print(f"| measure a string | {ours:,.0f}/s | {theirs:,.0f}/s | {ours / theirs:.2f}x |")
+    print("\nMeasured against wcwidth %s." % version("wcwidth"))
 
 
 if __name__ == "__main__":

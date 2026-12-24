@@ -120,7 +120,8 @@ flag or a mode that was left out.
 | --- | ---: | ---: | ---: |
 | measure a string | 396,000/s | 8,585,000/s | 0.05x |
 
-Measured on a shared container on 2026-12-10; rerun the script for your own. wcwidth is a
+Measured on a shared container on 2026-12-10; rerun the script for your own, and it prints the
+version of wcwidth it measured against. wcwidth is a
 precomputed table, which is why it wins, and it is the right choice if measuring strings is the
 only thing you need. `width()` answers the Arabic cases itself, needs no data file, and comes with
 the alignment and the CSV side. In absolute terms the difference is about 2 ms on a 1,000-cell
