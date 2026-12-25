@@ -82,6 +82,12 @@ na…  n
 مح…  3
 علي  12
 
+$ shamy-jadwal --table data.csv --headers --align left,right
+name   n
+────  ──
+محمد   3
+علي   12
+
 $ shamy-jadwal --check-csv export.csv
 encoding: utf-8-sig
 bom: yes
@@ -90,8 +96,9 @@ $ shamy-jadwal --fix-csv old.csv new.csv
 wrote new.csv with a byte order mark
 ```
 
-`--max-width` takes a positive integer: `0` and negative values are refused rather than quietly
-rendered. The exit code is `0` when it worked, `1` when the file is missing or the input cannot be
+`--align` takes `left`, `right` or `center` for every column, or a comma-separated list in column
+order, which is what a numeric column usually wants. `--max-width` takes a positive integer: `0`
+and negative values are refused rather than quietly rendered. The exit code is `0` when it worked, `1` when the file is missing or the input cannot be
 read (`error: ...` on standard error, no traceback), and `2` for a usage mistake such as an unknown
 flag or a mode that was left out.
 

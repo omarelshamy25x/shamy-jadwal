@@ -381,7 +381,7 @@ def test_the_docstring_examples_run():
 
 
 def test_the_version_is_declared():
-    assert shamy_jadwal.__version__ == "0.1.3"
+    assert shamy_jadwal.__version__ == "0.2.0"
 
 
 # --- command line ----------------------------------------------------------
@@ -410,6 +410,49 @@ def test_the_cli_can_cap_a_table_column_width(tmp_path):
     assert uncapped.stdout == table(read_csv(path)) + "\n"
     assert width(capped.stdout.rstrip("\n")) <= 20
     assert "…" in capped.stdout
+
+
+def test_the_cli_aligns_every_column(tmp_path):
+    path = tmp_path / "data.csv"
+    write_csv(path, [["محمد", "3"], ["علي", "12"]], headers=["name", "n"])
+    out = _run([sys.executable, "-m", "shamy_jadwal", "--table", str(path), "--headers", "--align", "right"],
+               capture_output=True, check=True)
+    assert out.stdout == table([["محمد", "3"], ["علي", "12"]], headers=["name", "n"], aligns="right") + "\n"
+
+
+def test_the_cli_aligns_columns_one_by_one(tmp_path):
+    path = tmp_path / "data.csv"
+    write_csv(path, [["محمد", "3"], ["علي", "12"]], headers=["name", "n"])
+    out = _run([sys.executable, "-m", "shamy_jadwal", "--table", str(path), "--headers",
+                "--align", "left,right"], capture_output=True, check=True)
+    assert out.stdout == table([["محمد", "3"], ["علي", "12"]], headers=["name", "n"],
+                               aligns=["left", "right"]) + "\n"
+
+
+def test_the_cli_rejects_an_alignment_it_does_not_have(tmp_path):
+    path = tmp_path / "data.csv"
+    write_csv(path, [["a", "1"]])
+    out = _run([sys.executable, "-m", "shamy_jadwal", "--table", str(path), "--align", "middle"],
+               capture_output=True)
+    assert out.returncode == 2
+    assert "left, right or center" in out.stderr
+
+
+def test_the_cli_keeps_align_to_the_table_mode():
+    out = _run([sys.executable, "-m", "shamy_jadwal", "--align", "right", "--width", "محمد"],
+               capture_output=True)
+    assert out.returncode == 2
+    assert "--align only applies to --table" in out.stderr
+
+
+def test_the_cli_reports_more_alignments_than_columns(tmp_path):
+    path = tmp_path / "data.csv"
+    write_csv(path, [["a", "1"]])
+    out = _run([sys.executable, "-m", "shamy_jadwal", "--table", str(path), "--align", "left,right,center"],
+               capture_output=True)
+    assert out.returncode == 1
+    assert out.stderr.startswith("error:")
+    assert "3 entries for 2 columns" in out.stderr
 
 
 @pytest.mark.parametrize("value", ["0", "-1"])

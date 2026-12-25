@@ -12,6 +12,14 @@
   used to mean "no cap" and now raises, because the library and the CLI should not disagree
   about what is valid (#11).
 
+## 0.2.0 - 2026-12-25
+
+### Added
+
+- The command line takes `--align`, which exposes the alignment `table()` already had: one value
+  for every column, or a comma-separated list in column order. A numeric column rendered from a
+  CSV is the case it exists for.
+
 ## 0.1.3 - 2026-12-11
 
 - Building from the sdist no longer asks for setuptools 77, which does not run on Python 3.8.
