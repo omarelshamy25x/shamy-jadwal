@@ -12,6 +12,13 @@
   used to mean "no cap" and now raises, because the library and the CLI should not disagree
   about what is valid (#11).
 
+### Packaging
+
+- The sdist now carries the tests, the benchmark, the changelog, CONTRIBUTING and CITATION.cff,
+  so a reader who builds from source can run the suite and read what changed. The build backend
+  is `uv_build`, the same one the other libraries in the family use, which is what makes the
+  include list possible. This needs the next release to reach PyPI.
+
 ## 0.2.0 - 2026-12-25
 
 ### Added
