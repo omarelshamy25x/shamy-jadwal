@@ -141,7 +141,7 @@ python -m pip install -e .[test]
 pytest -q
 ```
 
-On Python 3.8 to 3.13 and Windows. The suite covers every line of the package, the command
+On Python 3.8 to 3.15 and Windows. The suite covers every line of the package, the command
 line included (the CLI tests run it as a subprocess); `pytest --cov` fails under 98%.
 
 ## License

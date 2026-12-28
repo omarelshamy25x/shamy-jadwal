@@ -18,6 +18,9 @@
   so a reader who builds from source can run the suite and read what changed. The build backend
   is `uv_build`, the same one the other libraries in the family use, which is what makes the
   include list possible. This needs the next release to reach PyPI.
+- Tested on Python 3.14 and 3.15. Both are in the CI matrix and in the classifiers, so the
+  PyPI sidebar and the badge list stop claiming 3.13 is the newest version this runs on.
+  The suite passes on both unchanged.
 
 ## 0.2.0 - 2026-12-25
 
