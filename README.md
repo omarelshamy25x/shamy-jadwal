@@ -102,6 +102,16 @@ and negative values are refused rather than quietly rendered. The exit code is `
 read (`error: ...` on standard error, no traceback), and `2` for a usage mistake such as an unknown
 flag or a mode that was left out.
 
+## Examples
+
+Runnable scripts live in [`examples/`](examples/):
+
+- `terminal_table.py` — the same rows as a plain table and as a boxed one, with the numbers
+  right-aligned and a column capped.
+- `csv_for_excel.py` — write a CSV Excel can open, check its byte order mark, and read it back.
+
+Run any of them with `python examples/terminal_table.py` from the repo root.
+
 ## What it does not do
 
 - **It measures, it does not reorder.** Bidirectional text is the terminal's job. `width()` tells

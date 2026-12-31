@@ -12,6 +12,12 @@
   used to mean "no cap" and now raises, because the library and the CLI should not disagree
   about what is valid (#11).
 
+### Added
+
+- Two runnable examples in `examples/`: a terminal table with the numbers right-aligned, and a
+  CSV written so Excel opens the Arabic correctly, read back with its encoding detected. They run
+  from a clone without installing anything, and the sdist now carries them.
+
 ### Packaging
 
 - The sdist now carries the tests, the benchmark, the changelog, CONTRIBUTING and CITATION.cff,

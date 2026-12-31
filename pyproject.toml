@@ -54,8 +54,9 @@ test = ["pytest>=7", "pytest-cov>=5"]
 module-root = ""
 module-name = "shamy_jadwal"
 # What a reader who downloads the sdist should get: the tests, the benchmark that backs the
-# README's numbers, the changelog and the citation. Without this an sdist is just the package.
-source-include = ["tests/**", "benchmarks/**", "CHANGELOG.md", "CONTRIBUTING.md", "CITATION.cff"]
+# README's numbers, the examples the README points at, the changelog and the citation. Without
+# this an sdist is just the package.
+source-include = ["tests/**", "benchmarks/**", "examples/**", "CHANGELOG.md", "CONTRIBUTING.md", "CITATION.cff"]
 
 [tool.mypy]
 files = ["shamy_jadwal"]
