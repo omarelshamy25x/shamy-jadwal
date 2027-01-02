@@ -29,6 +29,9 @@ that is a feature.
 Issues labelled `good first issue` are scoped to one file and one test. Comment "I'll take
 this" and open a pull request when it works; nothing has to be assigned first.
 
+One account can hold up to three claimed issues at a time: claim more and the first three
+stand, while the rest stay open for other people until those are done.
+
 ## What will not be merged
 
 - Copied code or copied text from another project, whatever its licence. Write it yourself.

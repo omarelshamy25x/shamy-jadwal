@@ -144,6 +144,16 @@ only thing you need. `width()` answers the Arabic cases itself, needs no data fi
 the alignment and the CSV side. In absolute terms the difference is about 2 ms on a 1,000-cell
 table, once.
 
+## Contributing
+
+Contributions are welcome, including small ones. You do not need to ask first.
+
+1. Pick an issue labelled [`good first issue`](https://github.com/omarelshamy25x/shamy-jadwal/labels/good%20first%20issue) and comment that you are taking it. One account holds at most three claimed issues at a time; the rest stay open until those are done.
+2. Fork the repo, run `python -m pip install -e .[test]`, then `pytest -q`.
+3. Make one focused change with a test, and open a pull request that says what it changes and why.
+
+Details are in [CONTRIBUTING.md](CONTRIBUTING.md). Arabic and English are both fine in issues and pull requests. What changed between versions is in [CHANGELOG.md](CHANGELOG.md).
+
 ## Tests
 
 ```
